@@ -43,6 +43,16 @@ describe('Google Code Assist quota parser', () => {
         ]}]}}));
         assertEqual(s.session.utilizationPct, 100);
     });
+    it('recognizes the literal 5h and weekly windows returned by Antigravity', () => {
+        const s = parseUsage(JSON.stringify({response: {groups: [{displayName: 'Gemini Models', buckets: [
+            {displayName: 'Weekly Limit Remaining', window: 'weekly', remainingFraction: 0.8155946},
+            {displayName: 'Five Hour Limit Remaining', window: '5h', remainingFraction: 0.91835576},
+        ]}]}}));
+        assertEqual(s.session.modelId, 'Gemini Models · Five Hour Limit Remaining');
+        assertEqual(s.session.utilizationPct, 8);
+        assertEqual(s.weekly.modelId, 'Gemini Models · Weekly Limit Remaining');
+        assertEqual(s.weekly.utilizationPct, 18);
+    });
 });
 
 system.exit(summary());
