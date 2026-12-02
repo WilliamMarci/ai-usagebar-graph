@@ -53,6 +53,24 @@ describe('Google Code Assist quota parser', () => {
         assertEqual(s.weekly.modelId, 'Gemini Models · Weekly Limit Remaining');
         assertEqual(s.weekly.utilizationPct, 18);
     });
+    it('keeps indicator sources on Gemini when the other group is more consumed', () => {
+        const s = parseUsage(JSON.stringify({response: {groups: [
+            {displayName: 'Gemini Models', buckets: [
+                {displayName: 'Weekly', window: 'weekly', remainingFraction: 0.8},
+                {displayName: 'Five Hour', window: '5h', remainingFraction: 0.9},
+            ]},
+            {displayName: 'Claude and GPT models', buckets: [
+                {displayName: 'Weekly', window: 'weekly', remainingFraction: 0.1},
+                {displayName: 'Five Hour', window: '5h', remainingFraction: 0.2},
+            ]},
+        ]}}));
+        assertEqual(s.session.modelId, 'Gemini Models · Five Hour');
+        assertEqual(s.session.utilizationPct, 10);
+        assertEqual(s.weekly.modelId, 'Gemini Models · Weekly');
+        assertEqual(s.weekly.utilizationPct, 20);
+        assertEqual(peakUsage(s).percent, 20);
+        assertEqual(s.buckets.length, 4);
+    });
 });
 
 system.exit(summary());

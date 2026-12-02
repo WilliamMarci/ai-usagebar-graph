@@ -59,6 +59,8 @@ free, Google AI Pro, and Ultra accounts, sign in with Antigravity CLI; the
 extension first reads grouped five-hour and weekly quota from Antigravity's
 CSRF-protected local service. Stale local sessions are ignored automatically;
 the saved system-keyring session is used only when no local service is running.
+The standard `5h`/`session` and `1w`/`weekly` indicator sources always refer to
+the **Gemini Models** group; Claude/GPT quota is still listed in the popup.
 Gemini Code Assist Standard and Enterprise accounts retain a
 legacy Gemini CLI compatibility path. When Google supplies it, the popup also
 shows the unconverted **AI credits** value. Google AI Studio API keys still do
